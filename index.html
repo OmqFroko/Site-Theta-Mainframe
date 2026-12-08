@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <script>document.documentElement.classList.add('js');</script>
+
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Welcome to SiteTheta.">
+    <link rel="icon" type="image/png" href="Logos/SBFM.png">
+    <title>Site Theta | Mainframe</title>
+    <link rel="stylesheet" href="style.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@800&family=Nunito:wght@400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+    <nav class="site-nav">
+        <a href="index.html" class="nav-brand">
+            <img src="Logos/ACF.png" alt="ACF logo">
+            <span>Site Theta</span>
+        </a>
+
+        <button type="button" class="nav-toggle" aria-label="Menu" aria-expanded="false" aria-controls="nav-links">
+            <span></span><span></span><span></span>
+        </button>
+
+        <ul class="nav-links" id="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="play.html">Play</a></li>
+            <li class="nav-item">
+                <button type="button" class="nav-trigger">About ACF</button>
+                <ul class="nav-dropdown">
+                    <li><a href="department.html">Foundation Department</a></li>
+                    <li class="has-sub">
+                        <a href="lore.html">Lore</a>
+                        <ul class="nav-sub">
+                            <li><a href="subject_classification.html">Subject Classification</a></li>
+                        </ul>
+                    </li>
+                </ul>
+            </li>
+        </ul>
+    </nav>
+
+    <header class="cover">
+        <img src="Logos/ACF.png" alt="Logo" class="cover-logo">
+        <div class="cover-content">
+            <h1 class="cover-title">SITE THETA</h1>
+            <nav class="cover-nav">
+                <a href="#" class="nav-btn">Play the game</a>
+                <a href="#" class="nav-btn">Join the Discord</a>
+                <a href="#" class="nav-btn">Join the Roblox group</a>
+            </nav>
+        </div>
+    </header>
+
+    <section class="about reveal">
+        <div class="about-inner">
+            <h2 class="about-title">What is the <span class="accent">[ACF]</span> Anomalous Containment Foundation?</h2>
+            <p>We are a community dedicated to serious roleplay within the Roblox platform, drawing inspiration from the SCP genre and its approach to anomaly containment, research, and facility operations.</p>
+            <p>Unlike traditional SCPF groups, we offer an original experience built around our own anomalies, unique lore, dedicated departments, and independently developed game.</p>
+            <p>Looking for an SCPF experience that goes beyond the usual formula? If you enjoy serious roleplay and want to be part of something original, our community might be the right place for you!</p>
+        </div>
+    </section>
+
+    <script src="reveal.js"></script>
+    <script src="nav.js"></script>
+</body>
+</html>

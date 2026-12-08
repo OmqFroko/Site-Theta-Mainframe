@@ -1,0 +1,1162 @@
+/* =========================================================
+   Site Theta - style.css
+   Change the colours, fonts and sizes here, at the top.
+   ========================================================= */
+
+:root {
+  --bg: #0d1117;
+  --text: #d6dde6;
+  --muted: #8b97a5;
+  --accent: #1ea7ff;
+
+  --font-title: 'Montserrat', sans-serif;
+  --font-body: 'Nunito', sans-serif;
+
+  --nav-height: 70px;
+
+  --dept-combative: #e5484d;
+  --dept-civil: #3fb950;
+  --dept-unrestricted: #f5c542;
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+body {
+  margin: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: var(--nav-height);
+}
+
+h1,
+h2,
+h3 {
+  overflow-wrap: break-word;
+}
+
+/* =========================================================
+   Cover (index page)
+   ========================================================= */
+
+.cover {
+  background-image: url("images/Base.png");
+  background-size: cover;
+  background-position: center;
+  min-height: 100vh;
+  color: white;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 6vw;
+  position: relative;
+  padding: calc(var(--nav-height) + 20px) 5vw 20px;
+  box-sizing: border-box;
+}
+
+.cover-logo {
+  width: 30vw;
+  max-width: 500px;
+  height: auto;
+}
+
+.cover-content {
+  width: 420px;
+  max-width: 90vw;
+  height: fit-content;
+  text-align: left;
+}
+
+.cover-title {
+  margin: 0 0 24px;
+  font-family: var(--font-title);
+  font-weight: 800;
+  font-size: 3rem;
+  text-transform: uppercase;
+  color: white;
+}
+
+.cover-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.nav-btn {
+  font-family: var(--font-body);
+  text-transform: uppercase;
+  text-align: center;
+  color: white;
+  text-decoration: none;
+  padding: 14px;
+  border: 1px solid white;
+  border-radius: 4px;
+  background: transparent;
+  transition: background 0.2s;
+}
+
+.nav-btn:hover {
+  background: rgba(255, 255, 255, 0.15);
+}
+
+@media (max-width: 600px) {
+  .cover {
+    flex-direction: column;
+    gap: 32px;
+  }
+
+  .cover-logo {
+    width: 50vw;
+  }
+}
+
+/* =========================================================
+   About section (index page)
+   ========================================================= */
+
+.about {
+  background: var(--bg);
+  color: var(--text);
+  padding: 80px 5vw;
+}
+
+.about-inner {
+  max-width: none;
+  margin: 0;
+}
+
+.about-title {
+  margin: 0 0 32px;
+  font-family: var(--font-title);
+  font-weight: 800;
+  font-size: 2rem;
+  text-transform: uppercase;
+  color: white;
+}
+
+.about-title .accent {
+  color: var(--accent);
+}
+
+.about p {
+  font-family: var(--font-body);
+  font-size: 1.1rem;
+  line-height: 1.8;
+  margin: 0 0 20px;
+}
+
+/* =========================================================
+   Navigation bar
+   ========================================================= */
+
+.site-nav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 100;
+  height: var(--nav-height);
+  padding: 0 5vw;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: rgba(13, 17, 23, 0.85);
+  backdrop-filter: blur(6px);
+}
+
+.nav-brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: white;
+  text-decoration: none;
+}
+
+.nav-brand img {
+  height: 44px;
+  width: auto;
+}
+
+.nav-brand span {
+  font-family: var(--font-title);
+  font-weight: 800;
+  font-size: 1.2rem;
+  text-transform: uppercase;
+}
+
+.nav-links {
+  display: flex;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.nav-links a {
+  display: block;
+  padding: 24px 16px;
+  font-family: var(--font-body);
+  text-transform: uppercase;
+  color: white;
+  text-decoration: none;
+  transition: color 0.2s;
+}
+
+.nav-links a:hover {
+  color: var(--accent);
+}
+
+.nav-item {
+  position: relative;
+}
+
+/* "About ACF": not a link, has an arrow */
+.nav-trigger {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 24px 16px;
+  background: none;
+  border: 0;
+  cursor: default;
+  font-family: var(--font-body);
+  font-size: 1rem;
+  text-transform: uppercase;
+  color: white;
+  transition: color 0.2s;
+}
+
+.nav-trigger::after {
+  content: "";
+  width: 7px;
+  height: 7px;
+  margin-top: -4px;
+  border-right: 2px solid currentColor;
+  border-bottom: 2px solid currentColor;
+  transform: rotate(45deg);
+  transition: transform 0.2s, margin 0.2s;
+}
+
+.nav-item:hover .nav-trigger,
+.nav-item:focus-within .nav-trigger {
+  color: var(--accent);
+}
+
+.nav-item:hover .nav-trigger::after,
+.nav-item:focus-within .nav-trigger::after {
+  margin-top: 3px;
+  transform: rotate(225deg);
+}
+
+/* dropdown */
+.nav-dropdown {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  min-width: 220px;
+  margin: 0;
+  padding: 8px 0;
+  list-style: none;
+  background: rgba(13, 17, 23, 0.97);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-top: 2px solid var(--accent);
+  border-radius: 0 0 8px 8px;
+  box-shadow: 0 12px 24px rgba(0, 0, 0, 0.5);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-6px);
+  transition: opacity 0.2s, transform 0.2s, visibility 0.2s;
+}
+
+.nav-item:hover .nav-dropdown,
+.nav-item:focus-within .nav-dropdown {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+
+.nav-dropdown a {
+  padding: 12px 20px;
+  border-left: 3px solid transparent;
+}
+
+.nav-dropdown a:hover {
+  background: rgba(30, 167, 255, 0.12);
+  border-left-color: var(--accent);
+  color: white;
+}
+
+/* Lore has a list of sub-pages that opens below it */
+.has-sub {
+  position: relative;
+}
+
+.nav-dropdown .has-sub > a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.nav-dropdown .has-sub > a::after {
+  content: "";
+  width: 6px;
+  height: 6px;
+  margin-top: -4px;
+  border-right: 2px solid currentColor;
+  border-bottom: 2px solid currentColor;
+  transform: rotate(45deg);
+  transition: transform 0.2s, margin 0.2s;
+}
+
+.nav-dropdown .has-sub > a::after {
+  content: "";
+  width: 6px;
+  height: 6px;
+  margin-top: -4px;
+  border-right: 2px solid currentColor;
+  border-bottom: 2px solid currentColor;
+  transform: rotate(45deg);
+  transition: transform 0.2s, margin 0.2s;
+}
+
+.nav-dropdown .has-sub:hover > a::after,
+.nav-dropdown .has-sub:focus-within > a::after {
+  margin-top: 3px;
+  transform: rotate(225deg);
+}
+
+.nav-sub {
+  max-height: 0;
+  overflow: hidden;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  background: rgba(255, 255, 255, 0.04);
+  transition: max-height 0.25s ease;
+}
+
+.has-sub:hover > .nav-sub,
+.has-sub:focus-within > .nav-sub {
+  max-height: 200px;
+}
+.nav-dropdown .nav-sub a {
+  padding-left: 36px;
+}
+
+/* =========================================================
+   Lore page
+   ========================================================= */
+
+.lore-page {
+  background: var(--bg);
+  color: var(--text);
+}
+
+.lore-hero {
+  min-height: 70vh;
+  padding: 120px 5vw 80px;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  background-image:
+    linear-gradient(rgba(13, 17, 23, 0.55), #0d1117),
+    url("images/Base.png");
+  background-size: cover;
+  background-position: center;
+}
+
+.lore-title {
+  margin: 0 0 24px;
+  font-family: var(--font-title);
+  font-weight: 800;
+  font-size: clamp(1.6rem, 7.5vw, 4rem);
+  text-transform: uppercase;
+  color: white;
+}
+
+.lore-intro {
+  max-width: 640px;
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: 1.25rem;
+  line-height: 1.8;
+}
+
+.lore {
+  padding: 0 5vw 100px;
+}
+
+.chapter {
+  display: grid;
+  grid-template-columns: 220px minmax(0, 1fr);
+  gap: 40px;
+  padding: 64px 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.chapter-year {
+  font-family: var(--font-title);
+  font-weight: 800;
+  font-size: 1.8rem;
+  color: var(--accent);
+}
+
+.chapter-body {
+  max-width: 720px;
+}
+
+.chapter-body:has(.lore-map) {
+  max-width: none;
+}
+
+.chapter-body h2 {
+  margin: 0 0 28px;
+  font-family: var(--font-title);
+  font-weight: 800;
+  font-size: 1.8rem;
+  text-transform: uppercase;
+  color: white;
+}
+
+.chapter-body p,
+.chapter-body li {
+  font-family: var(--font-body);
+  font-size: 1.1rem;
+  line-height: 1.8;
+}
+
+.chapter-body p {
+  margin: 0 0 20px;
+}
+
+.chapter-body .key {
+  padding-left: 20px;
+  border-left: 3px solid var(--accent);
+  font-weight: 600;
+  color: white;
+}
+
+.mandate {
+  margin: 0 0 24px;
+  padding-left: 24px;
+}
+
+.mandate li {
+  margin-bottom: 8px;
+}
+
+/* map thumbnail */
+.lore-map {
+  margin: 0;
+}
+
+.lore-map img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 8px;
+}
+
+.lore-map figcaption {
+  margin-top: 12px;
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+  color: var(--muted);
+}
+
+/* smooth entrance as each section scrolls into view */
+.js .reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.8s ease, transform 0.8s ease;
+}
+
+.js .reveal.visible {
+  opacity: 1;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .js .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
+
+@media (max-width: 800px) {
+  .chapter {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  .lore-title {
+  font-size: 2.8rem;
+  }
+}
+
+/* =========================================================
+   Map viewer (full screen, zoomable)
+   ========================================================= */
+
+.map-open {
+  position: relative;
+  display: block;
+  width: 100%;
+  padding: 0;
+  background: none;
+  border: 0;
+  cursor: zoom-in;
+}
+
+.map-hint {
+  position: absolute;
+  right: 12px;
+  bottom: 12px;
+  padding: 6px 12px;
+  background: rgba(13, 17, 23, 0.8);
+  border-radius: 4px;
+  font-family: var(--font-body);
+  font-size: 0.9rem;
+  color: white;
+}
+
+.map-viewer {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  background: rgba(5, 8, 12, 0.95);
+}
+
+.map-viewer[hidden] {
+  display: none;
+}
+
+.map-toolbar {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  z-index: 2;
+  display: flex;
+  gap: 8px;
+}
+
+.map-toolbar button {
+  min-width: 44px;
+  height: 44px;
+  padding: 0 14px;
+  background: rgba(13, 17, 23, 0.9);
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  border-radius: 6px;
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: 1.1rem;
+  color: white;
+  cursor: pointer;
+}
+
+.map-toolbar button:hover {
+  background: rgba(255, 255, 255, 0.15);
+}
+
+.map-stage {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  touch-action: none;
+  cursor: grab;
+}
+
+.map-stage.dragging {
+  cursor: grabbing;
+}
+
+.map-viewer-img {
+  max-width: 92vw;
+  max-height: 88vh;
+  user-select: none;
+  transform-origin: center;
+  will-change: transform;
+}
+
+/* =========================================================
+   Subject classification page
+   ========================================================= */
+
+.subject-index {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 32px;
+}
+
+.subject-index a {
+  padding: 8px 14px;
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  border-radius: 4px;
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+  color: white;
+  text-decoration: none;
+  transition: background 0.2s;
+}
+
+.subject-index a:hover {
+  background: rgba(255, 255, 255, 0.15);
+}
+
+.subjects {
+  padding: 0 5vw 100px;
+}
+
+.subject {
+  display: grid;
+  grid-template-columns: minmax(0, 380px) minmax(0, 1fr);
+  gap: 60px;
+  align-items: center;
+  padding: 72px 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  scroll-margin-top: var(--nav-height);
+}
+
+/* every second entry: image on the right */
+.subject:nth-child(even) {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 380px);
+}
+
+.subject:nth-child(even) .subject-img {
+  order: 2;
+}
+
+.subject-img {
+  margin: 0;
+}
+
+.subject-img img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  object-fit: cover;
+  background: #161c26;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 8px;
+}
+
+.subject-text {
+  max-width: 720px;
+}
+
+.subject-code {
+  margin: 0 0 8px;
+  font-family: var(--font-title);
+  font-weight: 800;
+  font-size: 1.4rem;
+  color: var(--accent);
+}
+
+.subject-text h2 {
+  margin: 0 0 24px;
+  font-family: var(--font-title);
+  font-weight: 800;
+  font-size: 2rem;
+  text-transform: uppercase;
+  color: white;
+}
+
+.subject-text h3 {
+  margin: 28px 0 12px;
+  padding-left: 14px;
+  border-left: 3px solid var(--accent);
+  font-family: var(--font-title);
+  font-weight: 800;
+  font-size: 1rem;
+  text-transform: uppercase;
+  color: white;
+}
+
+.subject-text p,
+.subject-text li {
+  font-family: var(--font-body);
+  font-size: 1.1rem;
+  line-height: 1.8;
+}
+
+.subject-text p {
+  margin: 0 0 18px;
+}
+
+.subject-text ul {
+  margin: 0 0 20px;
+  padding-left: 24px;
+}
+
+.subject-text li {
+  margin-bottom: 10px;
+}
+
+.subject-text strong {
+  color: white;
+}
+
+@media (max-width: 800px) {
+  .subject,
+  .subject:nth-child(even) {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+
+  .subject:nth-child(even) .subject-img {
+    order: 0;
+  }
+
+  .subject-img img {
+    max-width: 360px;
+  }
+}
+
+/* =========================================================
+   Departments page
+   ========================================================= */
+
+.combative { --dept: var(--dept-combative); }
+.civil { --dept: var(--dept-civil); }
+.unrestricted { --dept: var(--dept-unrestricted); }
+
+.departments {
+  padding: 0 5vw 100px;
+}
+
+.dept-section {
+  padding: 64px 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.dept-section h2 {
+  margin: 0 0 24px;
+  font-family: var(--font-title);
+  font-weight: 800;
+  font-size: 2rem;
+  text-transform: uppercase;
+  color: white;
+}
+
+.dept-section > p {
+  max-width: 720px;
+  margin: 0 0 32px;
+  font-family: var(--font-body);
+  font-size: 1.1rem;
+  line-height: 1.8;
+}
+
+.dept-cards {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+}
+
+.dept-card {
+  padding: 28px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-top: 4px solid var(--dept);
+  border-radius: 8px;
+}
+
+.dept-card h3 {
+  margin: 0 0 12px;
+  font-family: var(--font-title);
+  font-weight: 800;
+  font-size: 1.3rem;
+  text-transform: uppercase;
+  color: var(--dept);
+}
+
+.dept-card p {
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: 1.05rem;
+  line-height: 1.7;
+}
+
+.dept-chip {
+  display: inline-block;
+  padding: 12px 20px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 2px solid var(--dept);
+  border-radius: 6px;
+  font-family: var(--font-body);
+  font-weight: 600;
+  color: var(--dept);
+}
+
+.dept-rules {
+  max-width: 720px;
+}
+
+.dept-option-label {
+  margin: 0 0 10px;
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: 0.95rem;
+  color: var(--muted);
+}
+
+.dept-combo {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+}
+
+.dept-plus {
+  font-family: var(--font-title);
+  font-weight: 800;
+  font-size: 1.4rem;
+  color: white;
+}
+
+.dept-or {
+  margin: 20px 0;
+  font-family: var(--font-title);
+  font-weight: 800;
+  font-size: 0.95rem;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.dept-note {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px;
+  margin-top: 40px;
+}
+
+.dept-note p {
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: 1.1rem;
+  line-height: 1.7;
+}
+
+@media (max-width: 800px) {
+  .dept-cards {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* =========================================================
+   Animations
+   ========================================================= */
+
+@keyframes rise {
+  from { opacity: 0; transform: translateY(24px); }
+  to { opacity: 1; transform: none; }
+}
+
+@keyframes fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes menu-in {
+  from { opacity: 0; transform: translateY(-8px); }
+  to { opacity: 1; transform: none; }
+}
+
+/* smooth page-to-page transitions (Chrome, Edge, Safari) */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition {
+    navigation: auto;
+  }
+}
+
+/* other browsers: simple fade when a page loads */
+@supports not (view-transition-name: none) {
+  body {
+    animation: fade-in 0.5s ease;
+  }
+}
+
+/* navigation bar */
+.site-nav {
+  view-transition-name: site-nav;
+  transition: background 0.3s ease, box-shadow 0.3s ease;
+}
+
+.site-nav.scrolled {
+  background: rgba(13, 17, 23, 0.97);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.4);
+}
+
+.nav-links > li > a {
+  position: relative;
+}
+
+.nav-links > li > a::after {
+  content: "";
+  position: absolute;
+  left: 16px;
+  right: 16px;
+  bottom: 16px;
+  height: 2px;
+  background: var(--accent);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.3s var(--ease);
+}
+
+.nav-links > li > a:hover::after {
+  transform: scaleX(1);
+}
+
+/* page headers appear one after another
+   (backwards = no fill after the animation, so hover effects still work) */
+.cover-logo {
+  animation: rise 0.9s var(--ease) backwards;
+}
+
+.cover-title {
+  animation: rise 0.8s var(--ease) 0.15s backwards;
+}
+
+.cover-nav .nav-btn {
+  animation: rise 0.8s var(--ease) backwards;
+}
+
+.cover-nav .nav-btn:nth-child(1) { animation-delay: 0.3s; }
+.cover-nav .nav-btn:nth-child(2) { animation-delay: 0.4s; }
+.cover-nav .nav-btn:nth-child(3) { animation-delay: 0.5s; }
+
+.lore-title {
+  animation: rise 0.8s var(--ease) 0.1s backwards;
+}
+
+.lore-intro {
+  animation: rise 0.8s var(--ease) 0.25s backwards;
+}
+
+.subject-index {
+  animation: rise 0.8s var(--ease) 0.4s backwards;
+}
+
+/* items inside a section appear one after another as you scroll */
+.js .reveal .dept-card,
+.js .reveal .subject-img,
+.js .reveal .subject-text,
+.js .reveal .chapter-year {
+  opacity: 0;
+  translate: 0 20px;
+  transition:
+    opacity 0.7s var(--ease) var(--d, 0s),
+    translate 0.7s var(--ease) var(--d, 0s),
+    transform 0.3s ease,
+    border-color 0.3s ease;
+}
+
+.js .reveal.visible .dept-card,
+.js .reveal.visible .subject-img,
+.js .reveal.visible .subject-text,
+.js .reveal.visible .chapter-year {
+  opacity: 1;
+  translate: none;
+}
+
+.dept-card:nth-child(2) { --d: 0.12s; }
+.dept-card:nth-child(3) { --d: 0.24s; }
+.subject-text { --d: 0.15s; }
+
+/* hover effects */
+.nav-btn,
+.subject-index a {
+  transition: background 0.25s ease, transform 0.25s ease;
+}
+
+.nav-btn:hover,
+.subject-index a:hover {
+  transform: translateY(-2px);
+}
+
+.dept-card {
+  transition: transform 0.3s ease, border-color 0.3s ease;
+}
+
+.dept-card:hover {
+  transform: translateY(-4px);
+}
+
+.subject-img img,
+.map-open img {
+  transition: transform 0.4s var(--ease), box-shadow 0.4s ease;
+}
+
+.subject-img img:hover,
+.map-open:hover img {
+  transform: translateY(-4px);
+  box-shadow: 0 16px 32px rgba(0, 0, 0, 0.4);
+}
+
+/* map viewer */
+.map-viewer:not([hidden]) {
+  animation: fade-in 0.25s ease;
+}
+
+.map-stage:not(.dragging) .map-viewer-img {
+  transition: transform 0.2s ease-out;
+}
+
+/* people who turned off animations on their device */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-delay: 0s !important;
+    transition-duration: 0.01ms !important;
+    transition-delay: 0s !important;
+  }
+}
+
+/* =========================================================
+   Navigation bar: hamburger button and phone layout
+   (keep this at the very end of the file)
+   ========================================================= */
+
+.nav-toggle {
+  display: none;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 6px;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+
+.nav-toggle span {
+  display: block;
+  width: 24px;
+  height: 2px;
+  background: white;
+  transition: transform 0.2s, opacity 0.2s;
+}
+
+.site-nav.open .nav-toggle span:nth-child(1) { transform: translateY(8px) rotate(45deg); }
+.site-nav.open .nav-toggle span:nth-child(2) { opacity: 0; }
+.site-nav.open .nav-toggle span:nth-child(3) { transform: translateY(-8px) rotate(-45deg); }
+
+@media (max-width: 800px) {
+  .site-nav {
+    padding: 0 16px;
+  }
+
+  .nav-brand span {
+    font-size: 1rem;
+  }
+
+  .nav-toggle {
+    display: flex;
+  }
+
+  .nav-links {
+    display: none;
+    position: absolute;
+    top: var(--nav-height);
+    left: 0;
+    right: 0;
+    flex-direction: column;
+    gap: 0;
+    padding: 8px 0 16px;
+    max-height: calc(100vh - var(--nav-height));
+    overflow-y: auto;
+    background: rgba(13, 17, 23, 0.98);
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+  }
+
+  .site-nav.open .nav-links {
+    display: flex;
+  }
+
+  .nav-links a,
+  .nav-trigger {
+    box-sizing: border-box;
+    width: 100%;
+    padding: 16px 20px;
+  }
+
+  .nav-trigger {
+    justify-content: space-between;
+  }
+
+  /* About ACF opens as a list inside the menu */
+  .nav-dropdown {
+    position: static;
+    min-width: 0;
+    max-height: 0;
+    overflow: hidden;
+    padding: 0;
+    background: rgba(255, 255, 255, 0.04);
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+    transition: max-height 0.25s ease;
+  }
+
+  .nav-item.open .nav-dropdown {
+    max-height: 400px;
+  }
+
+  .nav-dropdown a {
+    padding: 14px 32px;
+  }
+
+  /* Lore's sub-pages are always visible, indented */
+  .nav-dropdown .has-sub > a::after {
+    display: none;
+  }
+
+  .nav-sub {
+    max-height: none;
+    background: transparent;
+  }
+
+  .nav-dropdown .nav-sub a {
+    padding-left: 52px;
+  }
+
+  .nav-links > li > a::after {
+    display: none;
+  }
+
+  .site-nav.open .nav-links {
+    animation: menu-in 0.25s var(--ease);
+  }
+
+  /* the arrow follows the tap, not the hover */
+  .nav-item:hover .nav-trigger::after,
+  .nav-item:focus-within .nav-trigger::after {
+    margin-top: -4px;
+    transform: rotate(45deg);
+  }
+
+  .nav-item.open .nav-trigger::after {
+    margin-top: 3px;
+    transform: rotate(225deg);
+  }
+}

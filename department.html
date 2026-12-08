@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="How the Foundation's departments are classified and how many you can join.">
+    <link rel="icon" type="image/png" href="Logos/SBFM.png">
+    <title>Foundation Department | Site Theta</title>
+    <script>document.documentElement.classList.add('js');</script>
+    <link rel="stylesheet" href="style.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@800&family=Nunito:wght@400;600&display=swap" rel="stylesheet">
+</head>
+<body class="lore-page">
+    <nav class="site-nav">
+        <a href="index.html" class="nav-brand">
+            <img src="Logos/ACF.png" alt="ACF logo">
+            <span>Site Theta</span>
+        </a>
+
+        <button type="button" class="nav-toggle" aria-label="Menu" aria-expanded="false" aria-controls="nav-links">
+            <span></span><span></span><span></span>
+        </button>
+
+        <ul class="nav-links" id="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="play.html">Play</a></li>
+            <li class="nav-item">
+                <button type="button" class="nav-trigger">About ACF</button>
+                <ul class="nav-dropdown">
+                    <li><a href="department.html">Foundation Department</a></li>
+                    <li class="has-sub">
+                        <a href="lore.html">Lore</a>
+                        <ul class="nav-sub">
+                            <li><a href="subject_classification.html">Subject Classification</a></li>
+                        </ul>
+                    </li>
+                </ul>
+            </li>
+        </ul>
+    </nav>
+
+    <header class="lore-hero">
+        <h1 class="lore-title">Foundation Department</h1>
+    </header>
+
+    <main class="departments">
+
+        <section class="dept-section reveal">
+            <h2>Department types</h2>
+            <div class="dept-cards">
+                <article class="dept-card combative">
+                    <h3>Combative</h3>
+                    <p>Combative departments count towards your department limit. You can join one, together with one Civil department.</p>
+                </article>
+                <article class="dept-card civil">
+                    <h3>Civil</h3>
+                    <p>Civil departments count towards your department limit. You can join two, or one together with a Combative department.</p>
+                </article>
+                <article class="dept-card unrestricted">
+                    <h3>Unrestricted</h3>
+                    <p>Unrestricted departments have no restrictions. You can join them regardless of how many Combative or Civil departments you are already in.</p>
+                </article>
+            </div>
+        </section>
+
+        <section class="dept-section reveal">
+            <h2>How many can you join?</h2>
+            <p>If you want to join a department, you can only join a limited number. Your limit is one of these two combinations:</p>
+
+            <div class="dept-rules">
+                <div class="dept-option">
+                    <p class="dept-option-label">Option 1</p>
+                    <div class="dept-combo">
+                        <span class="dept-chip combative">1 Combative Department</span>
+                        <span class="dept-plus">+</span>
+                        <span class="dept-chip civil">1 Civil Department</span>
+                    </div>
+                </div>
+
+                <p class="dept-or">or</p>
+
+                <div class="dept-option">
+                    <p class="dept-option-label">Option 2</p>
+                    <div class="dept-combo">
+                        <span class="dept-chip civil">2 Civil Departments</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="dept-note">
+                <span class="dept-chip unrestricted">Unrestricted Departments</span>
+                <p>These have no limit. You can join them even if both of your slots above are already filled.</p>
+            </div>
+        </section>
+
+    </main>
+
+    <script src="reveal.js"></script>
+    <script src="nav.js"></script>
+</body>
+</html>

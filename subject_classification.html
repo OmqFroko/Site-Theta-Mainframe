@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="The Foundation's subject classifications and how each one is assigned.">
+    <link rel="icon" type="image/png" href="Logos/SBFM.png">
+    <title>Subject Classification | Site Theta</title>
+    <script>document.documentElement.classList.add('js');</script>
+    <link rel="stylesheet" href="style.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@800&family=Nunito:wght@400;600&display=swap" rel="stylesheet">
+</head>
+<body class="lore-page">
+    <nav class="site-nav">
+        <a href="index.html" class="nav-brand">
+            <img src="Logos/ACF.png" alt="ACF logo">
+            <span>Site Theta</span>
+        </a>
+
+        <button type="button" class="nav-toggle" aria-label="Menu" aria-expanded="false" aria-controls="nav-links">
+            <span></span><span></span><span></span>
+        </button>
+
+        <ul class="nav-links" id="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="play.html">Play</a></li>
+            <li class="nav-item">
+                <button type="button" class="nav-trigger">About ACF</button>
+                <ul class="nav-dropdown">
+                    <li><a href="department.html">Foundation Department</a></li>
+                    <li class="has-sub">
+                        <a href="lore.html">Lore</a>
+                        <ul class="nav-sub">
+                            <li><a href="subject_classification.html">Subject Classification</a></li>
+                        </ul>
+                    </li>
+                </ul>
+            </li>
+        </ul>
+    </nav>
+
+    <header class="lore-hero">
+        <h1 class="lore-title">Subject Classification</h1>
+        <p class="lore-intro">Every individual inside Subject Population is assigned a classification. It defines their role, their privileges, and how the Foundation treats them.</p>
+        <nav class="subject-index" aria-label="Classifications">
+            <a href="#sc-0">SC-0</a>
+            <a href="#sc-1">SC-1</a>
+            <a href="#sc-1-1">SC-1.1</a>
+            <a href="#sc-1-2">SC-1.2</a>
+            <a href="#sc-2-prefect">SC-2 Prefect</a>
+            <a href="#sc-2-prime">SC-2 Prime</a>
+        </nav>
+    </header>
+
+    <main class="subjects">
+
+        <section class="subject reveal" id="sc-0">
+            <figure class="subject-img">
+                <img src="images/subjects/sc-0.png" alt="SC-0 Disposable Subject">
+            </figure>
+            <div class="subject-text">
+                <p class="subject-code">SC-0</p>
+                <h2>Disposable Subject</h2>
+                <p>The SC-0 classification, designated as "Disposable Subject", is assigned to Subjects or Foundation Personnel who have violated the Foundation Code of Conduct.</p>
+                <p>Individuals assigned to this classification are placed in a secured solitary cell, where they are isolated from the rest of the community and have no access to the activities.</p>
+                <p>The duration and conditions of confinement depend on the individual's status:</p>
+                <ul>
+                    <li><strong>Subjects:</strong> Their temporary confinement period and access restrictions are determined by a Security Officer, according to the settings assigned.</li>
+                    <li><strong>Foundation Personnel:</strong> Their temporary confinement period and access restrictions are determined by the relevant judicial authority.</li>
+                </ul>
+            </div>
+        </section>
+
+        <section class="subject reveal" id="sc-1">
+            <figure class="subject-img">
+                <img src="images/subjects/sc-1.png" alt="SC-1 Experimental Subject">
+            </figure>
+            <div class="subject-text">
+                <p class="subject-code">SC-1</p>
+                <h2>Experimental Subject</h2>
+                <p>The SC-1 classification, designated as "Experimental Subject", is assigned to newly transferred individuals originating from prison facilities. These individuals are typically offered the possibility of having their prison sentences reduced in exchange for participating in a voluntary job of some kind (they are not told what it is, to prevent the Foundation's secrecy from being compromised).</p>
+                <p>However, whether participation actually results in a reduced sentence remains uncertain and is subject to the Foundation's discretion.</p>
+                <h3>In-game Assignment</h3>
+                <p>All individuals joining the community for the first time are automatically assigned the SC-1 classification.</p>
+            </div>
+        </section>
+
+        <section class="subject reveal" id="sc-1-1">
+            <figure class="subject-img">
+                <img src="images/subjects/sc-1-1.png" alt="SC-1.1 Worker Subject">
+            </figure>
+            <div class="subject-text">
+                <p class="subject-code">SC-1.1</p>
+                <h2>Worker Subject</h2>
+                <p>The SC-1.1 classification, designated as "Worker Subject", is assigned to individuals who are employed in various operational tasks throughout the Foundation's installations.</p>
+                <p>These assignments may include maintenance, cleaning, mining, resource collection, and other forms of manual labour required to maintain site operations.</p>
+                <p>Individuals holding this classification are considered working personnel rather than standard experimental subjects. Consequently, they cannot be assigned to experimental procedures or testing sessions unless explicitly authorised by Foundation staff.</p>
+                <h3>In-game Assignment</h3>
+                <p>Individuals automatically receive the SC-1.1 classification upon starting an available job within the game.</p>
+                <p>The classification is automatically revoked once they leave, abandon, or are otherwise removed from their assigned job, regardless of the circumstances. Upon revocation, they return to their previous Subject classification.</p>
+            </div>
+        </section>
+
+        <section class="subject reveal" id="sc-1-2">
+            <figure class="subject-img">
+                <img src="images/subjects/sc-1-2.png" alt="SC-1.2 Apex Subject">
+            </figure>
+            <div class="subject-text">
+                <p class="subject-code">SC-1.2</p>
+                <h2>Apex Subject</h2>
+                <p>The SC-1.2 classification, designated as "Apex Subject", is a classification reserved for a single individual within the Foundation.</p>
+                <p>The Apex Subject is regarded as one of the most dangerous individuals residing within the site. Despite their notoriety, their true identity remains unknown to the Security Department. Records suggest that this individual has been held within the facility longer than any other known subject.</p>
+                <p>The Apex Subject holds considerable influence among the subject population and is widely regarded as the individual who determines when conflicts, confrontations, or full-scale riots begin. Despite their reputation and influence, their official privileges and authority remain identical to those of a standard SC-1.</p>
+                <h3>In-game Assignment</h3>
+                <p>Only one individual can hold the SC-1.2 classification at any given time.</p>
+                <ul>
+                    <li><strong>Vacant Position:</strong> If no Apex Subject is currently assigned, an individual may speak to the vendor and freely claim the role.</li>
+                    <li><strong>Occupied Position:</strong> If another individual already holds the classification, the only way to claim the position is to kill the current Apex Subject. Upon their death, the classification is automatically transferred to the individual responsible.</li>
+                    <li><strong>Alternative Pathway:</strong> If the current Apex Subject dies through other circumstances, the position becomes vacant. Individuals may then speak to the vendor to claim the role.</li>
+                </ul>
+                <p>The classification is therefore continuously contested, with the position belonging to whoever successfully claims or takes the place of the previous Apex Subject.</p>
+            </div>
+        </section>
+
+        <section class="subject reveal" id="sc-2-prefect">
+            <figure class="subject-img">
+                <img src="images/subjects/sc-2-prefect.png" alt="SC-2 Prefect Subject">
+            </figure>
+            <div class="subject-text">
+                <p class="subject-code">SC-2</p>
+                <h2>Prefect Subject</h2>
+                <p>The SC-2 classification, designated as "Prefect Subject", is a classification assigned to a single individual elected by the subject population.</p>
+                <p>The Prefect Subject serves as the official representative and voice of the subject population before the Foundation. They are expected to be among the most trustworthy and respected individuals within the population.</p>
+                <p>Although the Foundation has little enthusiasm for granting subjects such a position, the initiative has been approved as a measure to reduce or prevent riots across its installations.</p>
+                <p>Whether the Foundation genuinely considers the Prefect Subject's requests, recommendations, or concerns remains unknown.</p>
+                <h3>In-game Assignment</h3>
+                <p>The subject population is responsible for electing an individual to serve as their Prefect Subject.</p>
+                <p>The elected individual will work alongside the Installation Director, representing the interests of the subject population and providing feedback and recommendations regarding the game and its community.</p>
+                <ul>
+                    <li><strong>Term Duration:</strong> Each elected Prefect Subject serves a three-month term. Once the term expires, a new election will take place.</li>
+                    <li><strong>Removal:</strong> If the Prefect Subject receives a serious disciplinary punishment, their classification will be revoked and they will be reassigned to SC-1.</li>
+                    <li><strong>Vacancy:</strong> If the Prefect Subject is removed due to disciplinary action, no replacement election will take place immediately. The subject population must wait until the original three-month term expires before electing a new representative.</li>
+                </ul>
+                <p>During any vacancy, the subject population will remain without an elected Prefect Subject until the next scheduled election.</p>
+            </div>
+        </section>
+
+        <section class="subject reveal" id="sc-2-prime">
+            <figure class="subject-img">
+                <img src="images/subjects/sc-2-prime.png" alt="SC-2 Prime Subject">
+            </figure>
+            <div class="subject-text">
+                <p class="subject-code">SC-2</p>
+                <h2>Prime Subject</h2>
+                <p>The SC-2 classification, designated as "Prime Subject", is assigned to individuals who have demonstrated trustworthiness, loyalty, and a positive reputation within the Foundation.</p>
+                <p>Unlike standard subjects, individuals holding this classification are assigned to experimental tests with a guaranteed survival outcome or a significantly lower risk of fatality compared to standard testing.</p>
+                <h3>In-game Assignment</h3>
+                <p>Individuals who have previously held the position of Director of Operations and resigned under acceptable circumstances are eligible to obtain this classification.</p>
+                <p>However, individuals who receive a serious disciplinary punishment will have their SC-2 classification revoked and be reassigned to SC-1.</p>
+            </div>
+        </section>
+
+    </main>
+
+    <script src="reveal.js"></script>
+    <script src="nav.js"></script>
+</body>
+</html>
